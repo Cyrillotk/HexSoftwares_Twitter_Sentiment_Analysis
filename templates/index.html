@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Twitter Sentiment Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <h1 class="page-title">Twitter Sentiment Dashboard</h1>
+
+    <div class="container">
+
+        <div class="brand-card">
+            <h2>Brand: Nike</h2>
+            <div class="metrics">
+                <p><strong>Total Mentions:</strong> {{ nike.total }}</p>
+                <p class="positive">👍 Positive: {{ nike.positive }} ({{ nike.positive_pct|round(1) }}%)</p>
+                <p class="negative">👎 Negative: {{ nike.negative }} ({{ nike.negative_pct|round(1) }}%)</p>
+                <p class="neutral">😐 Neutral: {{ nike.neutral }} ({{ nike.neutral_pct|round(1) }}%)</p>
+            </div>
+        </div>
+
+        <div class="brand-card">
+            <h2>Brand: Adidas</h2>
+            <div class="metrics">
+                <p><strong>Total Mentions:</strong> {{ adidas.total }}</p>
+                <p class="positive">👍 Positive: {{ adidas.positive }} ({{ adidas.positive_pct|round(1) }}%)</p>
+                <p class="negative">👎 Negative: {{ adidas.negative }} ({{ adidas.negative_pct|round(1) }}%)</p>
+                <p class="neutral">😐 Neutral: {{ adidas.neutral }} ({{ adidas.neutral_pct|round(1) }}%)</p>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>
